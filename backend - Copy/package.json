@@ -1,0 +1,26 @@
+{
+  "name": "ai-pr-reviewer-backend",
+  "version": "1.0.0",
+  "description": "Azure Functions backend for AI PR Reviewer",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "prestart": "npm run build",
+    "start": "func start",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@azure/identity": "^4.0.0",
+    "@azure/openai": "^2.0.0",
+    "axios": "^1.6.0",
+    "azure-devops-node-api": "^12.5.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^20.0.0",
+    "express": "^5.1.0",
+    "typescript": "^5.2.0"
+  }
+}

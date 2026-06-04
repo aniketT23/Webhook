@@ -1,0 +1,53 @@
+{
+  "eventType": "git.pullrequest.created",
+  "resource": {
+    "pullRequestId": 123,
+    "repository": {
+      "id": "test-repo-id",
+      "name": "test-repository",
+      "project": {
+        "id": "test-project-id",
+        "name": "Test Project"
+      }
+    },
+    "sourceRefName": "refs/heads/feature/new-feature",
+    "targetRefName": "refs/heads/main",
+    "createdBy": {
+      "displayName": "Test Developer",
+      "uniqueName": "test.developer@company.com"
+    },
+    "title": "Add new security feature",
+    "description": "This PR adds a new security validation feature with proper input sanitization and authentication checks.",
+    "commits": [
+      {
+        "commitId": "abc123def456",
+        "comment": "Add input validation for user registration",
+        "author": {
+          "name": "Test Developer",
+          "email": "test.developer@company.com"
+        }
+      },
+      {
+        "commitId": "def456ghi789",
+        "comment": "Implement OAuth 2.0 authentication",
+        "author": {
+          "name": "Test Developer", 
+          "email": "test.developer@company.com"
+        }
+      }
+    ]
+  },
+  "resourceVersion": "1.0",
+  "resourceContainers": {
+    "collection": {
+      "id": "test-collection-id"
+    },
+    "account": {
+      "id": "test-account-id"
+    },
+    "project": {
+      "id": "test-project-id"
+    }
+  },
+  "createdDate": "2025-01-22T10:30:00.000Z"
+}

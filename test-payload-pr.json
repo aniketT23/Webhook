@@ -1,0 +1,18 @@
+﻿{
+    "resource":  {
+                     "description":  "Added new functions for user authentication and payment processing with security improvements",
+                     "repository":  {
+                                        "webUrl":  "https://dev.azure.com/yourorg/yourproject/_git/webhook-test-repo",
+                                        "name":  "webhook-test-repo"
+                                    },
+                     "sourceRefName":  "refs/heads/feature/user-validation-payment",
+                     "targetRefName":  "refs/heads/main",
+                     "pullRequestId":  123,
+                     "title":  "Feature: Add user validation and payment processing",
+                     "createdBy":  {
+                                       "displayName":  "Aniket Tiwari",
+                                       "uniqueName":  "aniket.tiwari@company.com"
+                                   }
+                 },
+    "eventType":  "git.pullrequest.created"
+}

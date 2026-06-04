@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>AI PR Reviewer Configuration</title>
+    <script src="../lib/VSS.SDK.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="hub.css" />
+</head>
+<body>
+    <div class="hub-view">
+        <div class="hub-content">
+            <div class="hub-title">
+                <h1>🤖 AI PR Reviewer Configuration</h1>
+                <p>Configure AI-powered pull request reviews for your repositories</p>
+            </div>
+
+            <div class="configuration-section">
+                <h2>📋 Setup Instructions</h2>
+                <div class="setup-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Deploy Backend Service</h3>
+                            <p>Deploy the Azure Functions backend to your Azure subscription:</p>
+                            <code>azd up</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Configure Service Hook</h3>
+                            <p>Set up a service hook to trigger AI reviews on PR events:</p>
+                            <ol>
+                                <li>Go to Project Settings → Service hooks</li>
+                                <li>Click "+" to create a new service hook</li>
+                                <li>Select "Web Hooks" as the service</li>
+                                <li>Choose "Pull request created" and "Pull request updated" events</li>
+                                <li>Enter your Azure Function URL: <input type="text" id="webhookUrl" placeholder="https://your-function-app.azurewebsites.net/api/prReviewWebhook" /></li>
+                                <li>Click "Finish"</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Configure Environment Variables</h3>
+                            <p>Set the following environment variables in your Function App:</p>
+                            <ul>
+                                <li><strong>AZURE_OPENAI_ENDPOINT</strong>: Your Azure OpenAI endpoint</li>
+                                <li><strong>AZURE_DEVOPS_ORG_URL</strong>: Your Azure DevOps organization URL</li>
+                                <li><strong>AZURE_DEVOPS_PAT</strong>: Personal Access Token with Code (read & write) permissions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <h2>📊 Status</h2>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <h3>Backend Service</h3>
+                        <div id="backendStatus" class="status-indicator">⚪ Not configured</div>
+                        <button id="testBackend" class="test-button">Test Connection</button>
+                    </div>
+
+                    <div class="status-card">
+                        <h3>Service Hook</h3>
+                        <div id="webhookStatus" class="status-indicator">⚪ Not configured</div>
+                        <button id="testWebhook" class="test-button">Test Webhook</button>
+                    </div>
+
+                    <div class="status-card">
+                        <h3>AI Service</h3>
+                        <div id="aiStatus" class="status-indicator">⚪ Not configured</div>
+                        <button id="testAI" class="test-button">Test AI</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>⚙️ Settings</h2>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="reviewTrigger">Review Trigger:</label>
+                        <select id="reviewTrigger">
+                            <option value="all">All PRs</option>
+                            <option value="draft">Only draft PRs</option>
+                            <option value="ready">Only ready PRs</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aiModel">AI Model:</label>
+                        <select id="aiModel">
+                            <option value="gpt-4">GPT-4</option>
+                            <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                            <option value="gpt-35-turbo">GPT-3.5 Turbo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewDepth">Review Depth:</label>
+                        <select id="reviewDepth">
+                            <option value="quick">Quick Review</option>
+                            <option value="standard">Standard Review</option>
+                            <option value="thorough">Thorough Review</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="securityFocus" />
+                            Focus on security issues
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="performanceFocus" />
+                            Focus on performance issues
+                        </label>
+                    </div>
+
+                    <button id="saveSettings" class="save-button">Save Settings</button>
+                </div>
+            </div>
+
+            <div class="usage-section">
+                <h2>📖 How to Use</h2>
+                <div class="usage-instructions">
+                    <h3>Automatic Reviews</h3>
+                    <p>Once configured, the AI will automatically review new and updated pull requests:</p>
+                    <ul>
+                        <li>📝 <strong>Code Analysis</strong>: Reviews code changes for best practices</li>
+                        <li>🔒 <strong>Security Check</strong>: Identifies potential security vulnerabilities</li>
+                        <li>⚡ <strong>Performance Review</strong>: Suggests performance improvements</li>
+                        <li>🎨 <strong>Style Guide</strong>: Ensures code style consistency</li>
+                        <li>🧠 <strong>Logic Review</strong>: Checks for logical errors and improvements</li>
+                    </ul>
+
+                    <h3>Review Comments</h3>
+                    <p>The AI will post comments directly on your pull requests with:</p>
+                    <ul>
+                        <li>✅ Overall assessment of the changes</li>
+                        <li>💡 Specific line-by-line suggestions</li>
+                        <li>🚨 Security and performance warnings</li>
+                        <li>📚 Best practice recommendations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "ai-pr-reviewer-function",
+  "version": "1.0.0",
+  "description": "Azure Function app for AI PR reviews",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "prestart": "npm run build",
+    "start": "func start",
+    "test": "echo \"No tests yet...\""
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@azure/openai": "^2.0.0",
+    "azure-devops-node-api": "^12.5.0",
+    "openai": "^5.18.1"
+  },
+  "devDependencies": {
+    "@azure/functions": "^4.0.0",
+    "@types/node": "^18.19.123",
+    "typescript": "^4.0.0"
+  },
+  "main": "dist/src/functions/*.js"
+}
